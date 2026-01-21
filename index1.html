@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caro game simple</title>
+</head>
+<body>
+<h3>Caro game simple</h3>
+<label>Row</label>
+<input type="number" id="Row">
+<label>Col</label>
+<input type="number" id="Col">
+<button onclick="start()">Start</button>
+<button onclick="deleteValue()">Delete</button>
+<button onclick="reset()">Reset</button>
+<p id="result"></p>
+<div id="error" style="color:red"></div>
+</body>
+<script>
+    let a = document.getElementById("result");
+    let board = [];
+    let BOARD_SIZE = 6;
+    let turn = "X";
+
+    function display() {
+        let data = "";
+        for (let i = 0; i < BOARD_SIZE; i++) {
+            for (let j = 0; j < BOARD_SIZE; j++) {
+                data += board[i][j] + "&nbsp;&nbsp;";
+            }
+            data += "<br>";
+        }
+        a.innerHTML = data;
+    }
+
+    function reset() {
+        board = [];
+        for (let i = 0; i < BOARD_SIZE; i++) {
+            board[i] = [];
+            for (let j = 0; j < BOARD_SIZE; j++) {
+                board[i][j] = ".";
+            }
+        }
+        turn = "X";
+        display();
+    }
+
+    function deleteValue() {
+        let hang = Number(document.getElementById("Row").value);
+        let cot = Number(document.getElementById("Col").value);
+
+        if (hang < 0 || hang >= BOARD_SIZE || cot < 0 || cot >= BOARD_SIZE) {
+            document.getElementById("error").innerHTML = "Vui lòng nhập đúng ô!";
+            return;
+        }
+        board[hang][cot] = ".";
+        display();
+    }
+
+    function start() {
+        let hang = Number(document.getElementById("Row").value);
+        let cot = Number(document.getElementById("Col").value);
+
+        if (hang < 0 || hang >= BOARD_SIZE || cot < 0 || cot >= BOARD_SIZE) {
+            document.getElementById("error").innerHTML = "Vui lòng nhập đúng ô!";
+            return;
+        }
+
+        if (board[hang][cot] !== ".") {
+            document.getElementById("error").innerHTML = "Ô này đã có rồi!";
+            return;
+        }
+
+        board[hang][cot] = turn;
+
+
+        turn = (turn === "X") ? "O" : "X";
+
+        display();
+    }
+
+    window.onload = reset;
+</script>
+
+
+
+</html>

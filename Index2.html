@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<h3>Caro game simple</h3>
+<label>Row</label>
+<input type="number" id="Row">
+<label>Col</label>
+<input type="number" id="Col">
+<button onclick="select()">Select</button>
+<button onclick="deleteValue()">Delete</button>
+<button onclick="reset()">Reset</button>
+<p id="result" style="color:green"></p>
+<div id="error" style="color:red"></div>
+</body>
+<script>
+    let a = document.getElementById("result")
+    let board = []
+    let board_size = 5
+    let num = 1
+
+    function display() {
+        let data = "";
+        for (let i = 0; i < board_size; i++) {
+            for (let j = 0; j < board_size; j++) {
+                data += board[i][j] + "&nbsp;&nbsp;"
+            }
+            data += "<br>"
+        }
+        a.innerHTML = data
+    }
+    function reset() {
+        num = 1;
+        board=[];
+        for (let i = 0; i < board_size; i++) {
+            board[i]=[]
+            for (let j = 0; j < board_size; j++) {
+                board[i][j] = num
+                num++;
+            }
+        }
+        display()
+    }
+function deleteValue() {
+        let row = Number(document.getElementById("Row").value);
+        let col = Number(document.getElementById("Col").value);
+
+    if (row < 0 || row >= board_size || col < 0 || col >= board_size) {
+            document.getElementById("error").innerHTML = "Vui lòng nhập ô hợp lệ"
+        return;
+        }
+    let original = row * board_size + col + 1;
+        board[row][col] = original
+    display()
+}
+function select() {
+        let row=Number(document.getElementById("Row").value);
+        let col=Number(document.getElementById("Col").value);
+
+        if (row < 0 || row >= board_size || col < 0 || col >= board_size) {
+            document.getElementById("error").innerHTML = "Vui lòng nhập ô hợp lệ"
+            return;
+        }
+        board[row][col] = "*"
+    display()
+
+}
+window.onload = reset;
+
+</script>
+</body>
+</html>
